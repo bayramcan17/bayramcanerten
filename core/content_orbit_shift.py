@@ -12,7 +12,7 @@ COMMON = {
     "short_name": "Orbit Shift",
     "email": "bayrammcan17@gmail.com",
     # Set "live" and the id/url once the game is in each store; the badges then become links.
-    "app_store": {"live": False, "id": None, "url": None},
+    "app_store": {"live": True, "id": "6837284555", "url": "https://apps.apple.com/us/app/id6837284555"},
     "google_play": {
         "live": False,
         "url": "https://play.google.com/store/apps/details?id=com.bayramcanerten.orbitshift",

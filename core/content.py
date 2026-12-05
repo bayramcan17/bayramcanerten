@@ -54,7 +54,13 @@ SITE = {
             "logo_text": None,
             "badges": [
                 {"kind": "web", "icon": "arrow", "label": "Oyun sayfası", "url": "/orbit-shift"},
-                {"kind": "soon", "icon": "appstore", "label": "App Store — Yakında", "url": None},
+                {
+                    "kind": "appstore",
+                    "icon": "appstore",
+                    "label": "App Store",
+                    # The home page is Turkish: open the Turkish store in Turkish.
+                    "url": "https://apps.apple.com/tr/app/id6837284555?l=tr",
+                },
                 {"kind": "soon", "icon": "play", "label": "Google Play — Yakında", "url": None},
             ],
             "stack": ["Unity 6", "C#", "Google AdMob"],

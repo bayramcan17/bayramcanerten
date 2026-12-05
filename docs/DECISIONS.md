@@ -127,3 +127,8 @@ Kullanıcı isteği: site "tek düze", daha canlı ve güncel teknikler. Harici 
 
 - Android sürümü (telefon + Wear OS) 2026-11-25'ten beri Play'de. Ana sayfa rozeti `https://play.google.com/store/apps/details?id=com.tennisassistant.app&hl=tr` (App Store'daki `?l=tr` ile aynı gerekçe: Türkçe sayfa, Türkçe mağaza).
 - Kart metni "Apple Watch ve Wear OS saatle bilekten skor" oldu; teknoloji etiketlerine Wear OS eklendi.
+
+## Orbit Shift App Store — 2026-12-05
+
+- Oyun App Store'da yayında (Apple ID `6837284555`); Google Play üretim erişimi incelemede, rozeti "Yakında" kalıyor. Kullanıcı kararı: App Store, Play'den birkaç gün önce açılabilir.
+- `/orbit-shift`: App Store rozeti `https://apps.apple.com/us/app/id6837284555` (sayfa İngilizce), Smart App Banner kendiliğinden açıldı. Ana sayfa kartı Türkçe link `https://apps.apple.com/tr/app/id6837284555?l=tr`.

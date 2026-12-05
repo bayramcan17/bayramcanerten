@@ -4,7 +4,7 @@ _Eksik bilgi yok. Aşağıdakiler isteğe bağlı, ileride düşünülebilecek i
 
 ## Bekleyen
 
-- [ ] **Orbit Shift mağazalara çıkınca** App Store / Google Play rozetlerini aç (README → "Orbit Shift sayfaları").
+- [ ] **Orbit Shift Google Play'e çıkınca** rozetini aç: `COMMON["google_play"]["live"] = True` ve ana sayfa kartı (README → "Orbit Shift sayfaları").
 
 ## İsteğe bağlı
 
@@ -14,6 +14,8 @@ _Eksik bilgi yok. Aşağıdakiler isteğe bağlı, ileride düşünülebilecek i
 - [ ] Blog/notlar sayfası, ana sayfanın İngilizce sürümü, Tenis Asistanı tanıtım sayfası, /now sayfası.
 
 ## Tamamlananlar
+
+- [x] Orbit Shift App Store'da yayında (2026-12-05): ürün sayfası ve ana sayfa rozetleri linkli, Smart App Banner açık.
 
 - [x] Tenis Asistanı Google Play'de yayında (2026-11-25): ana sayfa rozeti linkli (`com.tennisassistant.app`, Türkçe `hl=tr`); kartta Wear OS da anılıyor.
 
