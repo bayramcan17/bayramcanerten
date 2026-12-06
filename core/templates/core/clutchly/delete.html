@@ -1,0 +1,25 @@
+{% extends "core/clutchly/base.html" %}
+
+{% block content %}
+<main class="doc">
+  <header class="doc__hero">
+    <div class="container">
+      <p class="c-eyebrow c-eyebrow--icon enter" style="--i: 0">{% include "core/clutchly/app_icon.html" with size="eyebrow" %}{{ app.name }}</p>
+      <h1 class="doc__title enter" style="--i: 1">{{ page_text.title }}</h1>
+    </div>
+  </header>
+
+  <div class="container doc__narrow">
+    <article class="doc__body doc__body--single">
+      <p>{{ page_text.intro }}</p>
+      <ol class="doc__steps">
+        {% for step in steps %}
+          <li>{% for part in step %}{% if part == email_marker %}<strong><a href="mailto:{{ app.email }}?subject={{ page_text.email_subject|urlencode }}">{{ app.email }}</a></strong>{% else %}{{ part }}{% endif %}{% endfor %}</li>
+        {% endfor %}
+      </ol>
+      <p>{{ page_text.outro }}</p>
+      <p class="doc__note"><a href="{{ urls.privacy }}">{{ ui.privacy_link }}</a> · <a href="{{ urls.support }}">{{ t.nav.support }}</a> · {{ t.not_affiliated }}</p>
+    </article>
+  </div>
+</main>
+{% endblock %}

@@ -114,7 +114,7 @@ class ContentTests(SimpleTestCase):
 
 
 class ClutchlyTests(SimpleTestCase):
-    PATHS = ("/clutchly", "/clutchly/privacy", "/clutchly/support")
+    PATHS = ("/clutchly", "/clutchly/privacy", "/clutchly/support", "/clutchly/delete")
 
     def get(self, path, **headers):
         return self.client.get(path, secure=True, headers=headers)
@@ -210,6 +210,11 @@ class ClutchlyTests(SimpleTestCase):
                     path = f"core/img/clutchly/{lang}/{screen['file']}-{size}.webp"
                     with self.subTest(path=path):
                         self.assertIsNotNone(finders.find(path))
+            for name in content_clutchly.COMMON["android_screens"]:
+                for size in ("400", "800", "full"):
+                    path = f"core/img/clutchly/android/{lang}/{name}-{size}.webp"
+                    with self.subTest(path=path):
+                        self.assertIsNotNone(finders.find(path))
         for lang in content_clutchly.LANGUAGES:
             self.assertIsNotNone(finders.find(f"core/img/clutchly/og-{lang}.jpg"))
         for name in ("icon-96.webp", "icon-192.webp", "icon-384.webp", "favicon-32.png", "apple-touch-icon.png"):
@@ -221,6 +226,50 @@ class ClutchlyTests(SimpleTestCase):
             with self.subTest(path=path):
                 self.assertIn(f"<loc>https://bayramcanerten.com{path}</loc>", xml)
                 self.assertIn(f"<loc>https://bayramcanerten.com{path}?lang=tr</loc>", xml)
+
+    def test_google_play_badge_follows_page_language(self):
+        google_play = content_clutchly.COMMON["google_play"]
+        self.assertTrue(google_play["live"])
+        for lang in content_clutchly.LANGUAGES:
+            with self.subTest(lang=lang):
+                html = self.get(f"/clutchly?lang={lang}").content.decode()
+                url = google_play["urls"][lang].replace("&", "&amp;")
+                self.assertIn(f'<a class="store-badge" href="{url}" target="_blank" rel="noopener">', html)
+                self.assertNotIn("Coming soon", html)
+                self.assertNotIn("Yakında", html)
+                data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                self.assertEqual(data["operatingSystem"], "iOS, Android")
+                self.assertIn(google_play["urls"][lang], data["installUrl"])
+        home = self.get("/").content.decode()
+        self.assertIn("play.google.com/store/apps/details?id=com.bayramcanerten.clutchly&amp;hl=tr", home)
+
+    def test_store_badge_text_is_not_repeated(self):
+        html = self.get("/clutchly?lang=en").content.decode()
+        self.assertIn("<span><small>Download on the</small>App Store</span>", html)
+        self.assertIn("<span><small>Get it on</small>Google Play</span>", html)
+
+    def test_screens_have_iphone_and_android_tabs(self):
+        html = self.get("/clutchly?lang=tr").content.decode()
+        for device in ("iphone", "android"):
+            with self.subTest(device=device):
+                self.assertIn(f'data-screen-tab="{device}"', html)
+                self.assertIn(f'data-screen-set="{device}"', html)
+        self.assertIn("core/img/clutchly/android/tr/1-tonight-800.webp", html)
+        self.assertIn('class="phone phone--small phone--android"', html)
+        # Lightbox ids stay unique across both sets.
+        ids = re.findall(r'<dialog[^>]+id="([^"]+)"', html)
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_delete_page_explains_both_ways(self):
+        for lang, marker in (("tr", "Hesabımı ve verilerimi sil"), ("en", "Delete my account and data")):
+            with self.subTest(lang=lang):
+                html = self.get(f"/clutchly/delete?lang={lang}").content.decode()
+                self.assertIn(marker, html)
+                self.assertIn('href="mailto:bayrammcan17@gmail.com?subject=', html)
+                self.assertNotIn("{email}", html)
+                self.assertEqual(html.count('<ol class="doc__steps">'), 1)
+        # Every Clutchly page links to it (Google Play asks for an easy-to-find link).
+        self.assertIn('href="/clutchly/delete?lang=en"', self.get("/clutchly/support?lang=en").content.decode())
 
     def test_home_links_to_product_page_in_same_tab(self):
         html = self.get("/").content.decode()

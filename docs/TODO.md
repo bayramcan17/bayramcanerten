@@ -15,6 +15,8 @@ _Şu an bekleyen iş yok._
 
 ## Tamamlananlar
 
+- [x] Clutchly Google Play'de yayında (2026-12-06): ürün sayfası ve ana sayfa Play rozetleri linkli, gizlilik ve destekte Android eklemeleri, Play'in veri silme adresi `/clutchly/delete`, galeride iPhone / Android sekmesi.
+
 - [x] Orbit Shift Google Play'de yayında (2026-12-06): ürün sayfası ve ana sayfa Play rozetleri linkli (`hl=tr` ana sayfada).
 
 - [x] Orbit Shift App Store'da yayında (2026-12-05): ürün sayfası ve ana sayfa rozetleri linkli, Smart App Banner açık.

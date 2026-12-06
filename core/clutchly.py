@@ -1,6 +1,6 @@
 """Views for the Clutchly pages.
 
-The three URLs stay fixed (App Store links point at them). The language comes from
+The URLs stay fixed (App Store and Google Play link to them). The language comes from
 `?lang=tr|en`, otherwise from Accept-Language, otherwise English. No cookies are set.
 """
 
@@ -15,6 +15,8 @@ PAGES = {
     "product": "/clutchly",
     "privacy": "/clutchly/privacy",
     "support": "/clutchly/support",
+    # Google Play's "data deletion" link.
+    "delete": "/clutchly/delete",
 }
 
 EMAIL = object()  # Marker for "{email}" inside a text, rendered as a mailto link.
@@ -91,6 +93,7 @@ def _context(request, page, lang, explicit):
         "other_locale": content_clutchly.TEXT[other]["locale"],
         "og_image": f"{site_url}/static/core/img/clutchly/og-{lang}.jpg",
         "app_store_url": content_clutchly.COMMON["app_store"]["urls"][lang],
+        "google_play_url": content_clutchly.COMMON["google_play"]["urls"][lang],
     }
 
 
@@ -113,17 +116,12 @@ def clutchly_page(request, page):
         ]
     elif page == "support":
         context["intro"] = split_email(context["page_text"]["intro"])
+    elif page == "delete":
+        context["steps"] = [split_email(step) for step in context["page_text"]["steps"]]
     else:
         base = f"core/img/clutchly/{lang}/"
-        context["screens"] = [
-            {
-                "label": screen["label"][lang],
-                "small": f"{base}{screen['file']}-400.webp",
-                "medium": f"{base}{screen['file']}-800.webp",
-                "full": f"{base}{screen['file']}-full.webp",
-            }
-            for screen in content_clutchly.COMMON["screens"]
-        ]
+        context["screens"] = _screens(base, content_clutchly.COMMON["screens"], lang)
+        context["screen_sets"] = _screen_sets(lang, context["screens"])
         hero = content_clutchly.COMMON["hero_screen"]
         context["hero"] = {
             "small": f"{base}{hero}-400.webp",
@@ -137,22 +135,54 @@ def clutchly_page(request, page):
     return response
 
 
+def _screens(base, screens, lang):
+    return [
+        {
+            "label": screen["label"][lang],
+            "small": f"{base}{screen['file']}-400.webp",
+            "medium": f"{base}{screen['file']}-800.webp",
+            "full": f"{base}{screen['file']}-full.webp",
+        }
+        for screen in screens
+    ]
+
+
+def _screen_sets(lang, iphone_screens):
+    """The gallery's two tabs: iPhone first, Android (same labels, its own captures) second."""
+    common = content_clutchly.COMMON
+    labels = {screen["file"]: screen["label"] for screen in common["screens"]}
+    android = [{"file": name, "label": labels[name]} for name in common["android_screens"]]
+    return [
+        {"id": "iphone", "name": "iPhone", "size": common["screen_size"], "screens": iphone_screens},
+        {
+            "id": "android",
+            "name": "Android",
+            "size": common["android_screen_size"],
+            "screens": _screens(f"core/img/clutchly/android/{lang}/", android, lang),
+        },
+    ]
+
+
 def _software_json_ld(lang, url):
     text = content_clutchly.TEXT[lang]["product"]
     data = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": content_clutchly.COMMON["name"],
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS, Android",
         "applicationCategory": "SportsApplication",
         "description": text["description"],
         "inLanguage": ["tr", "en"],
         "url": url,
         "author": {"@type": "Person", "name": content.SITE["name"], "url": content.SITE["url"]},
     }
-    app_store = content_clutchly.COMMON["app_store"]
-    if app_store["live"]:
-        data["installUrl"] = app_store["urls"][lang]
+    installs = [
+        store["urls"][lang]
+        for store in (content_clutchly.COMMON["app_store"], content_clutchly.COMMON["google_play"])
+        if store["live"]
+    ]
+    if installs:
+        data["installUrl"] = installs[0] if len(installs) == 1 else installs
     return json_ld(data)
 
 

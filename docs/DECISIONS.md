@@ -137,3 +137,15 @@ Kullanıcı isteği: site "tek düze", daha canlı ve güncel teknikler. Harici 
 
 - Oyun Google Play'de yayında (`com.bayramcanerten.orbitshift`, 1.0.1, üretim tüm ülkeler). `COMMON["google_play"]["live"] = True`: `/orbit-shift` sayfasındaki Play rozeti linke döndü (sayfa İngilizce, dil parametresi yok).
 - Ana sayfa kartı Türkçe link `https://play.google.com/store/apps/details?id=com.bayramcanerten.orbitshift&hl=tr` (Tenis Asistanı ile aynı gerekçe).
+
+## Clutchly Google Play — 2026-12-06
+
+- Android uygulaması (`com.bayramcanerten.clutchly`) Play'de yayında. Yapılanlar `Clutchly/docs/web/clutchly-site.md` → "Android additions" bölümünden; metinler birebir (bir betikle 59 cümle sayfada doğrulandı).
+- **Rozet:** sitenin kendi rozet görünümü korundu (Google'ın resmî rozet görseli yerine; App Store rozetiyle aynı stil, üçüncü taraf görsel yok). Küçük yazı "Hemen indir" / "Get it on". Aynı işte eski bir hata düzeldi: App Store rozetinde "Download on the App Store" + "App Store" yazı iki kez çıkıyordu.
+- **Gizlilik:** iki platform tek sayfada; bildirim jetonu, Firebase Cloud Messaging, RevenueCat ve abonelik süresi cümleleri belgedeki Android sürümüyle değişti. "Son güncelleme" 16 Ekim 2026 (Android uygulamasındaki politikanın tarihiyle ve belgedeki eklemelerin tarihiyle aynı).
+- **Destek:** Android cevapları iPhone'daki karşılıklarının hemen altında "(Android)" ekiyle; giriş metni belgede değişmediği için aynı kaldı.
+- **`/clutchly/delete`:** Play Console'da "Data deletion URL" olarak bu adres girilmişti ama sitede yoktu (404). Sayfa eklendi; altbilgide her Clutchly sayfasından link, site haritasında.
+- **Galeri:** iPhone / Android sekmesi (WAI-ARIA tab deseni, ok tuşlarıyla gezilir). `<head>`'deki tek satırlık betik `html[data-screens]`'i ilk boyamadan önce kullanıcı aracısına göre ayarlar, CSS diğer seti gizler; böylece sayfa kaymaz (CLS 0). Android çerçevesinde Dynamic Island yerine kamera deliği. Android setinde `8-player-top` yok (belgedeki gibi).
+- Ana sayfa kartının teknoloji etiketlerine Jetpack Compose eklendi.
+- Lighthouse (yerel, üretim ayarları): ürün ve silme sayfası masaüstü 100/100/100/100; mobil performans 97–100 (yerel sunucuda sıkıştırma yok), diğerleri 100. CLS 0.
+

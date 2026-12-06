@@ -189,6 +189,53 @@ if (sections.length && "IntersectionObserver" in window) {
 }
 
 // ---------------------------------------------------------------------------
+// Screenshot tabs (iPhone / Android). An inline script on the page has already
+// chosen the visitor's device in html[data-screens]; CSS hides the other set.
+// ---------------------------------------------------------------------------
+
+const screenTabs = document.querySelector("[data-screen-tabs]");
+if (screenTabs && root.dataset.screens) {
+  const tabs = [...screenTabs.querySelectorAll("[data-screen-tab]")];
+
+  const select = (id, { focus = false, animate = false } = {}) => {
+    root.dataset.screens = id;
+    for (const tab of tabs) {
+      const selected = tab.dataset.screenTab === id;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected && focus) tab.focus();
+    }
+    const set = document.querySelector(`[data-screen-set="${id}"]`);
+    const track = set?.querySelector("[data-carousel-track]");
+    if (track) {
+      track.scrollLeft = 0;
+      // The arrows measured a hidden track; let them measure again.
+      track.dispatchEvent(new Event("scroll"));
+    }
+    if (set && animate && !reducedMotion.matches) {
+      set.classList.remove("is-entering");
+      void set.offsetWidth;
+      set.classList.add("is-entering");
+      set.addEventListener("animationend", () => set.classList.remove("is-entering"), { once: true });
+    }
+  };
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      if (tab.getAttribute("aria-selected") !== "true") select(tab.dataset.screenTab, { animate: true });
+    });
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+      select(next.dataset.screenTab, { focus: true, animate: true });
+    });
+  }
+  select(root.dataset.screens);
+}
+
+// ---------------------------------------------------------------------------
 // Carousel arrows (the track itself scrolls and snaps with plain CSS).
 // ---------------------------------------------------------------------------
 

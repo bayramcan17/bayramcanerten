@@ -672,6 +672,84 @@ a.store-badge:hover {
   }
 }
 
+/* Screenshot sets: iPhone / Android tabs. The inline script on the product page sets
+   html[data-screens] before first paint; without it both sets are listed with a heading. */
+
+.screens__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.screens__head .c-section__title {
+  margin-bottom: 0;
+}
+
+.segmented {
+  display: none;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-tint);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+[data-screens] .segmented {
+  display: inline-flex;
+}
+
+.segmented__option {
+  min-width: 6.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.segmented__option:hover {
+  color: var(--ink);
+}
+
+.segmented__option[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), 0 0 0 1px var(--border);
+}
+
+.screen-set__title {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+[data-screens] .screen-set__title,
+[data-screens="iphone"] [data-screen-set="android"],
+[data-screens="android"] [data-screen-set="iphone"] {
+  display: none;
+}
+
+/* Android captures: a punch-hole camera instead of the Dynamic Island. */
+.phone--android {
+  border-radius: 1.6rem;
+}
+
+.phone--android img {
+  border-radius: 1.3rem;
+}
+
+.phone--android::after {
+  top: 0.75rem;
+  width: 0.55rem;
+  height: 0.55rem;
+}
+
 /* Tall screenshots in the lightbox */
 
 .lightbox--tall {
@@ -900,6 +978,46 @@ main > .c-section:last-child {
   padding-block: var(--space-6) var(--space-8);
 }
 
+.doc__body--single {
+  margin-inline: auto;
+}
+
+.doc__body--single > p + p,
+.doc__body--single > ol + p {
+  margin-top: var(--space-4);
+}
+
+.doc__steps {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.doc__steps li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: step;
+}
+
+.doc__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sea), var(--orange));
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
 /* Support */
 
 .contact {
@@ -1070,6 +1188,11 @@ main > .c-section:last-child {
       animation-name: reveal-soft;
     }
 
+    /* Switching the iPhone / Android tab slides the new set in (not on page load). */
+    .screen-set.is-entering {
+      animation: screen-set-in 0.45s var(--ease-out);
+    }
+
     /* Screens lift into focus as they cross the carousel; labels stay fully opaque. */
     .carousel__item .phone {
       animation: carousel-focus linear both;
@@ -1094,6 +1217,13 @@ main > .c-section:last-child {
 @keyframes rise {
   from {
     translate: 0 3rem;
+  }
+}
+
+@keyframes screen-set-in {
+  from {
+    translate: 1.5rem 0;
+    opacity: 0;
   }
 }
 

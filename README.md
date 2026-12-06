@@ -7,7 +7,7 @@ Canlı: https://bayramcanerten.com
 | Adres | İçerik |
 |---|---|
 | `/` | Ana sayfa (Türkçe): projeler ve işletmeler |
-| `/clutchly`, `/clutchly/privacy`, `/clutchly/support` | Clutchly (TR/EN) |
+| `/clutchly`, `/clutchly/privacy`, `/clutchly/support`, `/clutchly/delete` | Clutchly (TR/EN) |
 | `/orbit-shift`, `/orbit-shift/privacy`, `/orbit-shift/support` | Orbit Shift: Neon Rush (EN) |
 | `/app-ads.txt`, `/robots.txt`, `/sitemap.xml` | Mağaza/arama motoru dosyaları |
 
@@ -156,13 +156,14 @@ git push
 
 ## Clutchly sayfaları
 
-`/clutchly`, `/clutchly/privacy`, `/clutchly/support` — App Store Connect'te gizlilik, destek ve pazarlama adresi olarak kullanılıyor; **adresleri değiştirme**.
+`/clutchly`, `/clutchly/privacy`, `/clutchly/support` — App Store Connect ve Play Console'da gizlilik, destek ve pazarlama adresi olarak kullanılıyor; `/clutchly/delete` Play Console'daki "veri silme" adresi. **Adresleri değiştirme**.
 
-- **Metinler:** `core/content_clutchly.py` (Türkçe ve İngilizce). Kaynak: `~/Desktop/Clutchly/docs/web/clutchly-site.md`. Gizlilik politikası uygulamadakiyle aynı olmalı; değişirse önce o belgeyi güncelle.
+- **Metinler:** `core/content_clutchly.py` (Türkçe ve İngilizce). Kaynak: `~/Desktop/Clutchly/docs/web/clutchly-site.md` (Android eklemeleri ve silme sayfası belgenin "Android additions" bölümünde). Gizlilik politikası iki platformda ortak ve uygulamadakiyle aynı olmalı; değişirse önce o belgeyi güncelle. Destek SSS'inde Android cevapları, iPhone'daki karşılığının hemen altında "(Android)" ekiyle durur.
 - **Dil:** `?lang=tr` / `?lang=en`; parametre yoksa tarayıcının diline bakılır, o da yoksa İngilizce. Çerez kullanılmaz. Sayfalarda Google Fonts dahil hiçbir üçüncü taraf istek yoktur (sistem fontu).
 - **App Store:** Kasım 2026'dan beri yayında (`COMMON["app_store"]["live"] = True`). Rozetler sayfanın diline göre bağlanır: Türkçe → `https://apps.apple.com/tr/app/id6821973888?l=tr` (Türkiye mağazası, Türkçe), İngilizce → `https://apps.apple.com/us/app/id6821973888`; Clutchly sayfalarında Safari'nin "Aç / Al" şeridi (`apple-itunes-app`) çıkıyor. `live` değeri `False` yapılırsa rozetler yeniden "Yakında" olur.
+- **Google Play:** Aralık 2026'dan beri yayında (`COMMON["google_play"]`, paket `com.bayramcanerten.clutchly`). Rozet sayfanın diline göre `&hl=tr` / `&hl=en` ile bağlanır; JSON-LD'de `operatingSystem: "iOS, Android"` ve iki `installUrl`.
 - **Logo:** `core/static/core/img/clutchly/icon-96|192|384.webp`, `favicon-32.png`, `apple-touch-icon.png` (1254 px kaynaktan üretildi). Logo değişirse bu dosyaları aynı adlarla yeniden üret; paylaşım görselleri (`og-tr.jpg`, `og-en.jpg`) da logoyu içerir.
-- **Ekran görüntüleri:** `core/static/core/img/clutchly/<dil>/<ad>-400|800|full.webp`. Yenilemek için App Store ham görüntülerini (1320×2868) aynı adlarla bu üç boyutta WebP'ye çevir.
+- **Ekran görüntüleri:** iPhone `core/static/core/img/clutchly/<dil>/<ad>-400|800|full.webp` (App Store ham görüntüleri 1320×2868), Android `core/static/core/img/clutchly/android/<dil>/…` (Play ham görüntüleri 1080×2424, `Clutchly/docs/play/screens/raw/`). Yenilemek için ham görüntüleri aynı adlarla bu üç boyutta WebP'ye çevir. Galeride iPhone / Android sekmesi var: sayfanın başındaki tek satırlık betik ziyaretçinin cihazını ilk boyamadan önce seçer (Android'de Android sekmesi açılır, sayfa kaymaz); JS kapalıysa iki set başlıklarıyla alt alta görünür.
 
 ## Orbit Shift sayfaları
 

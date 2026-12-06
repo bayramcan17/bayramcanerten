@@ -22,7 +22,16 @@ COMMON = {
             "en": "https://apps.apple.com/us/app/id6821973888",
         },
     },
-    "stack": ["SwiftUI", "AlarmKit", "ActivityKit", "WidgetKit", "Supabase", "RevenueCat"],
+    # Live on Google Play since December 2026 (phone; package com.bayramcanerten.clutchly).
+    # hl= opens the store page in the page's language.
+    "google_play": {
+        "live": True,
+        "urls": {
+            "tr": "https://play.google.com/store/apps/details?id=com.bayramcanerten.clutchly&hl=tr",
+            "en": "https://play.google.com/store/apps/details?id=com.bayramcanerten.clutchly&hl=en",
+        },
+    },
+    "stack": ["SwiftUI", "AlarmKit", "ActivityKit", "WidgetKit", "Jetpack Compose", "Supabase", "RevenueCat"],
     # Raw captures are 1320×2868; WebP copies live in core/static/core/img/clutchly/<lang>/.
     "screen_size": {"width": 1320, "height": 2868},
     "screens": [
@@ -35,6 +44,17 @@ COMMON = {
         {"file": "3-rules", "label": {"tr": "Uyarı kuralları", "en": "Alert rules"}},
     ],
     "hero_screen": "1-tonight",
+    # Android captures (1080×2424, Clutchly/docs/play/screens/raw/) in img/clutchly/android/<lang>/.
+    # Same files and labels as the iPhone set, without "8-player-top".
+    "android_screen_size": {"width": 1080, "height": 2424},
+    "android_screens": [
+        "1-tonight",
+        "2-game",
+        "4-morning",
+        "5-player",
+        "7-player-milestones",
+        "3-rules",
+    ],
 }
 
 TEXT = {
@@ -55,14 +75,16 @@ TEXT = {
             "coming_soon": "Yakında",
             "app_store": "App Store",
             "google_play": "Google Play",
-            "download_on": "App Store'dan indir",
+            "download_on": "Hemen indir",
+            "get_it_on": "Hemen indir",
+            "platforms_label": "Ekran görüntüleri için cihaz",
             "contents": "İçindekiler",
             "write_to_me": "E-posta gönder",
             "faq_title": "Sık sorulanlar",
             "privacy_link": "Gizlilik politikası",
             "screen_alt": "Clutchly ekran görüntüsü:",
         },
-        "nav": {"product": "Clutchly", "privacy": "Gizlilik", "support": "Destek"},
+        "nav": {"product": "Clutchly", "privacy": "Gizlilik", "support": "Destek", "delete": "Veri silme"},
         "not_affiliated": "Clutchly, NBA ile bağlantılı değildir.",
         "product": {
             "title": "Clutchly: Basketbol Maç Takibi",
@@ -153,7 +175,7 @@ TEXT = {
         "privacy": {
             "title": "Clutchly Gizlilik Politikası",
             "description": "Clutchly'nin hangi verileri sakladığı, neleri toplamadığı ve verilerinle ilgili hakların.",
-            "updated": "Son güncelleme: 12 Ekim 2026",
+            "updated": "Son güncelleme: 16 Ekim 2026",
             "sections": [
                 {
                     "id": "kisaca",
@@ -169,7 +191,7 @@ TEXT = {
                     "title": "Hangi verileri saklıyoruz",
                     "items": [
                         ("Anonim kullanıcı kimliği", "ilk açılışta otomatik oluşturulan rastgele bir kimlik. Seni tanımlayan bir bilgi içermez."),
-                        ("Bildirim jetonları", "Apple'ın bu cihaza bildirim ve Live Activity göndermek için verdiği jetonlar."),
+                        ("Bildirim jetonları", "iPhone'da Apple'ın, Android'de Google'ın (Firebase Cloud Messaging) bu cihaza bildirim (iPhone'da Live Activity de) göndermek için verdiği jetonlar."),
                         ("Tercihlerin", "favori ve takip ettiğin oyuncular, uyarı, nöbet alarmı ve sabah özeti ayarların, spoiler kalkanı, uyarı açtığın ve skorunu gösterdiğin maçlar."),
                         ("Dil ve saat dilimi", "bildirim metinlerini ve alarm/sabah özeti saatlerini senin saatine göre ayarlamak için."),
                         ("Gönderim kayıtları", "aynı uyarıyı iki kez göndermemek için hangi maç uyarısının sana gittiği."),
@@ -190,7 +212,8 @@ TEXT = {
                     "items": [
                         ("Supabase", "verilerin Avrupa Birliği'ndeki (Frankfurt) sunucularda saklanır."),
                         ("Apple Push Notification service", "bildirimler Apple üzerinden iletilir."),
-                        ("RevenueCat (ABD)", "Clutchly Pro satın alımları RevenueCat üzerinden doğrulanır. Anonim kullanıcı kimliğin ve satın alma geçmişin (ürün, tarih, fiyat) paylaşılır; ödeme bilgilerin Apple'da kalır, bize ya da RevenueCat'e gelmez."),
+                        ("Firebase Cloud Messaging (Google)", "Android'de bildirimler Google üzerinden iletilir."),
+                        ("RevenueCat (ABD)", "Clutchly Pro satın alımları RevenueCat üzerinden doğrulanır. Anonim kullanıcı kimliğin ve satın alma geçmişin (ürün, tarih, fiyat) paylaşılır; ödeme bilgilerin Apple'da (Android'de Google Play'de) kalır, bize ya da RevenueCat'e gelmez."),
                         (None, "Maç ve oyuncu istatistikleri bir spor veri sağlayıcısından alınır; bu sağlayıcıya senin hakkında hiçbir veri gönderilmez."),
                     ],
                 },
@@ -199,8 +222,8 @@ TEXT = {
                     "title": "Ne kadar süre",
                     "paragraphs": [
                         "Veriler hesabın durduğu sürece saklanır. Hesabını sildiğinde tamamı, RevenueCat'teki "
-                        "kaydınla birlikte kalıcı olarak silinir. Aboneliğin Apple'da sürer; iptal etmek için "
-                        "App Store hesap ayarlarını kullan."
+                        "kaydınla birlikte kalıcı olarak silinir. Aboneliğin Apple'da ya da Google Play'de sürer; "
+                        "iptal etmek için App Store hesap ayarlarını ya da Google Play'deki Abonelikler sayfasını kullan."
                     ],
                 },
                 {
@@ -261,6 +284,14 @@ TEXT = {
                     "uygulama değiştiriciden kaydırıp kapatmak bildirimi engellemez.",
                 ),
                 (
+                    "Nöbet alarmı çalmadı (Android).",
+                    "Bildirim izni açık mı, Clutchly'deki alarm saat aralığı doğru mu bak. Telefon kilitliyken "
+                    "alarm ekranı için Ayarlar → Uygulamalar → Clutchly → \"Tam ekran bildirimleri\" açık "
+                    "olmalı. Bazı telefonlar (Xiaomi, Huawei, Samsung) pil tasarrufu için uygulamaları kapatır; "
+                    "Clutchly'yi pil optimizasyonundan çıkar. Uygulamayı \"Durmaya zorla\" ile kapatırsan "
+                    "bildirim gelmez.",
+                ),
+                (
                     "Skoru nasıl görürüm?",
                     "Spoiler kalkanı açıkken maç sayfasında \"Skoru göster\"e dokun; kalkanı Ayarlar'dan "
                     "tamamen kapatabilirsin.",
@@ -271,14 +302,43 @@ TEXT = {
                     "Pro açık kalır.",
                 ),
                 (
+                    "Aboneliğimi nasıl iptal ederim? (Android)",
+                    "Google Play → profil → Ödemeler ve abonelikler → Abonelikler → Clutchly Pro.",
+                ),
+                (
                     "Yeni telefonda Pro'm görünmüyor.",
                     "Clutchly → Ayarlar → Clutchly Pro → \"Satın alımları geri yükle\".",
+                ),
+                (
+                    "Yeni telefonda Pro'm görünmüyor (Android).",
+                    "Aynı Google hesabıyla giriş yap, sonra Clutchly → Ayarlar → Clutchly Pro → \"Satın "
+                    "alımları geri yükle\".",
                 ),
                 (
                     "Verilerimi nasıl silerim?",
                     "Clutchly → Ayarlar → Hesabımı ve verilerimi sil. Her şey sunucudan kalıcı olarak silinir.",
                 ),
             ],
+        },
+        "delete": {
+            "title": "Clutchly hesabını ve verilerini silme",
+            "description": "Clutchly'deki anonim hesabını ve ona bağlı tüm verileri nasıl silersin.",
+            "intro": (
+                "Clutchly'de hesap açılmaz; ilk açılışta anonim bir kimlik oluşur. Bu kimliğe bağlı tüm "
+                "verileri (tercihlerin, oyuncuların, bildirim jetonun, gönderim kayıtların, abonelik kaydın) "
+                "silmenin iki yolu var:"
+            ),
+            "steps": [
+                "Uygulamada: Ayarlar → Hesabımı ve verilerimi sil. Her şey sunucudan hemen ve kalıcı olarak silinir.",
+                "Uygulama artık telefonunda değilse: {email} adresine \"Clutchly verilerimi silin\" yaz. Hesap "
+                "olmadığı için seni ancak bir satın alma kaydıyla bulabiliriz: Clutchly Pro aldıysan App Store / "
+                "Google Play makbuzundaki sipariş numarasını ekle. Talebin 30 gün içinde yerine getirilir. Hiç "
+                "satın alma yapmadıysan sunucudaki anonim kayıtlar seni tanımlayan hiçbir bilgi içermez.",
+            ],
+            "outro": (
+                "Aboneliğin silmeyle iptal olmaz; App Store veya Google Play'den iptal et. Saklanan başka veri yoktur."
+            ),
+            "email_subject": "Clutchly verilerimi silin",
         },
     },
     "en": {
@@ -298,14 +358,16 @@ TEXT = {
             "coming_soon": "Coming soon",
             "app_store": "App Store",
             "google_play": "Google Play",
-            "download_on": "Download on the App Store",
+            "download_on": "Download on the",
+            "get_it_on": "Get it on",
+            "platforms_label": "Device for screenshots",
             "contents": "Contents",
             "write_to_me": "Send an email",
             "faq_title": "FAQ",
             "privacy_link": "Privacy policy",
             "screen_alt": "Clutchly screenshot:",
         },
-        "nav": {"product": "Clutchly", "privacy": "Privacy", "support": "Support"},
+        "nav": {"product": "Clutchly", "privacy": "Privacy", "support": "Support", "delete": "Data deletion"},
         "not_affiliated": "Clutchly is not affiliated with the NBA.",
         "product": {
             # Matches the App Store name (2026-11-14); clutchly-site.md still says "Basketball Alerts".
@@ -397,7 +459,7 @@ TEXT = {
         "privacy": {
             "title": "Clutchly Privacy Policy",
             "description": "What Clutchly stores, what it doesn't collect, and your rights over your data.",
-            "updated": "Last updated: October 12, 2026",
+            "updated": "Last updated: October 16, 2026",
             "sections": [
                 {
                     "id": "in-short",
@@ -413,7 +475,7 @@ TEXT = {
                     "title": "What we store",
                     "items": [
                         ("Anonymous user ID", "a random ID created automatically on first launch. It contains nothing that identifies you."),
-                        ("Notification tokens", "the tokens Apple issues to send notifications and Live Activities to this device."),
+                        ("Push tokens", "on iPhone, tokens Apple issues to send notifications (and Live Activities) to this device; on Android, the token Google (Firebase Cloud Messaging) issues."),
                         ("Your preferences", "favorite and followed players, alert, Night Watch alarm and morning brief settings, the spoiler shield, and the games you turned alerts on for or revealed scores of."),
                         ("Language and time zone", "to write notifications in your language and time alarms and the morning brief to your clock."),
                         ("Delivery log", "which game alerts were sent to you, so the same alert never goes out twice."),
@@ -434,7 +496,8 @@ TEXT = {
                     "items": [
                         ("Supabase", "your data is stored on servers in the European Union (Frankfurt)."),
                         ("Apple Push Notification service", "notifications are delivered through Apple."),
-                        ("RevenueCat (USA)", "Clutchly Pro purchases are verified through RevenueCat. Your anonymous user ID and purchase history (product, date, price) are shared; your payment details stay with Apple and never reach us or RevenueCat."),
+                        ("Firebase Cloud Messaging (Google)", "on Android, notifications are delivered through Google."),
+                        ("RevenueCat (USA)", "Clutchly Pro purchases are verified through RevenueCat. Your anonymous user ID and purchase history (product, date, price) are shared; your payment details stay with Apple (Google Play on Android) and never reach us or RevenueCat."),
                         (None, "Game and player stats come from a sports data provider; nothing about you is sent to that provider."),
                     ],
                 },
@@ -444,7 +507,8 @@ TEXT = {
                     "paragraphs": [
                         "Data is kept for as long as your account exists. When you delete your account, all of "
                         "it is deleted for good, including your RevenueCat record. Your subscription stays with "
-                        "Apple; cancel it in your App Store account settings."
+                        "Apple or Google Play; cancel it in your App Store account settings or under "
+                        "Subscriptions in Google Play."
                     ],
                 },
                 {
@@ -504,6 +568,13 @@ TEXT = {
                     "app away doesn't block it.",
                 ),
                 (
+                    "The Night Watch alarm didn't ring (Android).",
+                    "Check that notifications are on and the alarm hours in Clutchly. For the alarm screen on a "
+                    "locked phone, Settings → Apps → Clutchly → \"Full-screen notifications\" must be on. Some "
+                    "phones (Xiaomi, Huawei, Samsung) stop apps to save battery; exclude Clutchly from battery "
+                    "optimization. Force-stopping the app blocks notifications.",
+                ),
+                (
                     "How do I see the score?",
                     "With the spoiler shield on, tap \"Show score\" on the game page; you can turn the shield off "
                     "entirely in Settings.",
@@ -514,8 +585,17 @@ TEXT = {
                     "until the end of the period.",
                 ),
                 (
+                    "How do I cancel my subscription? (Android)",
+                    "Google Play → profile → Payments & subscriptions → Subscriptions → Clutchly Pro.",
+                ),
+                (
                     "Pro doesn't show on my new phone.",
                     "Clutchly → Settings → Clutchly Pro → \"Restore purchases\".",
+                ),
+                (
+                    "Pro doesn't show on my new phone (Android).",
+                    "Sign in with the same Google account, then Clutchly → Settings → Clutchly Pro → \"Restore "
+                    "purchases\".",
                 ),
                 (
                     "How do I delete my data?",
@@ -523,6 +603,25 @@ TEXT = {
                     "the server.",
                 ),
             ],
+        },
+        "delete": {
+            "title": "Delete your Clutchly account and data",
+            "description": "How to delete your anonymous Clutchly account and everything tied to it.",
+            "intro": (
+                "Clutchly has no sign-up; an anonymous ID is created on first launch. You can delete everything "
+                "tied to it (your preferences, players, push token, delivery log and subscription record) in two "
+                "ways:"
+            ),
+            "steps": [
+                "In the app: Settings → Delete my account and data. Everything is removed from the server "
+                "immediately and permanently.",
+                "If the app is no longer on your phone: email {email} with \"Delete my Clutchly data\". With no "
+                "account, we can only find you through a purchase: if you bought Clutchly Pro, include the order "
+                "number from your App Store / Google Play receipt. We complete the request within 30 days. If you "
+                "never bought anything, the anonymous records on the server contain nothing that identifies you.",
+            ],
+            "outro": "Deleting does not cancel a subscription; cancel it in the App Store or Google Play. No other data is kept.",
+            "email_subject": "Delete my Clutchly data",
         },
     },
 }

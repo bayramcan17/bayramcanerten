@@ -12,13 +12,15 @@ urlpatterns = [
         "favicon.ico",
         RedirectView.as_view(url=static("core/favicon/favicon.ico"), permanent=True),
     ),
-    # Clutchly: the URLs without a trailing slash are the public ones (App Store links).
+    # Clutchly: the URLs without a trailing slash are the public ones (App Store / Google Play links).
     path("clutchly", clutchly.clutchly_page, {"page": "product"}, name="clutchly"),
     path("clutchly/privacy", clutchly.clutchly_page, {"page": "privacy"}, name="clutchly_privacy"),
     path("clutchly/support", clutchly.clutchly_page, {"page": "support"}, name="clutchly_support"),
+    path("clutchly/delete", clutchly.clutchly_page, {"page": "delete"}, name="clutchly_delete"),
     path("clutchly/", RedirectView.as_view(url="/clutchly", query_string=True, permanent=True)),
     path("clutchly/privacy/", RedirectView.as_view(url="/clutchly/privacy", query_string=True, permanent=True)),
     path("clutchly/support/", RedirectView.as_view(url="/clutchly/support", query_string=True, permanent=True)),
+    path("clutchly/delete/", RedirectView.as_view(url="/clutchly/delete", query_string=True, permanent=True)),
     # Orbit Shift: Neon Rush. The game and the store listings link to these exact URLs.
     path("orbit-shift", orbit_shift.orbit_shift_page, {"page": "product"}, name="orbit_shift"),
     path("orbit-shift/privacy", orbit_shift.orbit_shift_page, {"page": "privacy"}, name="orbit_shift_privacy"),

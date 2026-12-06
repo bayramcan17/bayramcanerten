@@ -1,7 +1,9 @@
 {% extends "core/clutchly/base.html" %}
 {% load static %}
 
-{% block extra_meta %}<script type="application/ld+json">{{ json_ld }}</script>{% endblock %}
+{% block extra_meta %}<script type="application/ld+json">{{ json_ld }}</script>
+  {# Pick the screenshot tab before first paint: Android visitors see Android captures. #}
+  <script>document.documentElement.dataset.screens=/Android/i.test(navigator.userAgent)?"android":"iphone"</script>{% endblock %}
 
 {% block content %}
 <header class="c-hero" id="top" data-hero>
@@ -42,27 +44,36 @@
   </section>
 
   <section class="c-section c-section--wide" id="screens" aria-labelledby="screens-title">
-    <div class="container">
+    <div class="container screens__head">
       <h2 class="c-section__title reveal" id="screens-title">{{ page_text.screens_title }}</h2>
+      {# Shown only when the inline script above ran; without JS both sets are listed. #}
+      <div class="segmented" role="tablist" aria-label="{{ ui.platforms_label }}" data-screen-tabs>
+        {% for set in screen_sets %}<button class="segmented__option" type="button" role="tab" id="screens-tab-{{ set.id }}" aria-controls="screens-{{ set.id }}" data-screen-tab="{{ set.id }}">{{ set.name }}</button>{% endfor %}
+      </div>
     </div>
-    <div class="carousel" data-carousel>
-      <button class="carousel__button carousel__button--prev" type="button" data-carousel-prev aria-label="{{ ui.previous }}" hidden>{% include "core/partials/icon.html" with name="chevron-left" %}</button>
-      <ul class="carousel__track" role="list" tabindex="0" aria-labelledby="screens-title" data-carousel-track>
-        {% for screen in screens %}
-          <li class="carousel__item">
-            <a class="phone phone--small" href="{% static screen.full %}" target="_blank" rel="noopener" data-lightbox="screen-{{ forloop.counter }}">
-              <img src="{% static screen.medium %}" srcset="{% static screen.small %} 400w, {% static screen.medium %} 800w" sizes="14rem" width="{{ app.screen_size.width }}" height="{{ app.screen_size.height }}" alt="{{ ui.screen_alt }} {{ screen.label }}" loading="lazy">
-            </a>
-            <dialog class="lightbox lightbox--tall" id="screen-{{ forloop.counter }}" aria-label="{{ screen.label }}">
-              <img src="{% static screen.full %}" width="{{ app.screen_size.width }}" height="{{ app.screen_size.height }}" alt="{{ ui.screen_alt }} {{ screen.label }}" loading="lazy">
-              <form method="dialog"><button class="lightbox__close" type="submit" aria-label="{{ ui.close }}">{% include "core/partials/icon.html" with name="close" %}</button></form>
-            </dialog>
-            <p class="carousel__label">{{ screen.label }}</p>
-          </li>
-        {% endfor %}
-      </ul>
-      <button class="carousel__button carousel__button--next" type="button" data-carousel-next aria-label="{{ ui.next }}" hidden>{% include "core/partials/icon.html" with name="chevron-right" %}</button>
-    </div>
+    {% for set in screen_sets %}
+      <div class="screen-set" id="screens-{{ set.id }}" role="tabpanel" aria-labelledby="screens-tab-{{ set.id }}" data-screen-set="{{ set.id }}">
+        <h3 class="screen-set__title container">{{ set.name }}</h3>
+        <div class="carousel" data-carousel>
+          <button class="carousel__button carousel__button--prev" type="button" data-carousel-prev aria-label="{{ ui.previous }}" hidden>{% include "core/partials/icon.html" with name="chevron-left" %}</button>
+          <ul class="carousel__track" role="list" tabindex="0" aria-label="{{ page_text.screens_title }}: {{ set.name }}" data-carousel-track>
+            {% for screen in set.screens %}
+              <li class="carousel__item">
+                <a class="phone phone--small phone--{{ set.id }}" href="{% static screen.full %}" target="_blank" rel="noopener" data-lightbox="screen-{{ set.id }}-{{ forloop.counter }}">
+                  <img src="{% static screen.medium %}" srcset="{% static screen.small %} 400w, {% static screen.medium %} 800w" sizes="14rem" width="{{ set.size.width }}" height="{{ set.size.height }}" alt="{{ ui.screen_alt }} {{ screen.label }} ({{ set.name }})" loading="lazy">
+                </a>
+                <dialog class="lightbox lightbox--tall" id="screen-{{ set.id }}-{{ forloop.counter }}" aria-label="{{ screen.label }} ({{ set.name }})">
+                  <img src="{% static screen.full %}" width="{{ set.size.width }}" height="{{ set.size.height }}" alt="{{ ui.screen_alt }} {{ screen.label }} ({{ set.name }})" loading="lazy">
+                  <form method="dialog"><button class="lightbox__close" type="submit" aria-label="{{ ui.close }}">{% include "core/partials/icon.html" with name="close" %}</button></form>
+                </dialog>
+                <p class="carousel__label">{{ screen.label }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+          <button class="carousel__button carousel__button--next" type="button" data-carousel-next aria-label="{{ ui.next }}" hidden>{% include "core/partials/icon.html" with name="chevron-right" %}</button>
+        </div>
+      </div>
+    {% endfor %}
   </section>
 
   <section class="c-section container" id="plans" aria-labelledby="plans-title">
