@@ -132,3 +132,8 @@ Kullanıcı isteği: site "tek düze", daha canlı ve güncel teknikler. Harici 
 
 - Oyun App Store'da yayında (Apple ID `6837284555`); Google Play üretim erişimi incelemede, rozeti "Yakında" kalıyor. Kullanıcı kararı: App Store, Play'den birkaç gün önce açılabilir.
 - `/orbit-shift`: App Store rozeti `https://apps.apple.com/us/app/id6837284555` (sayfa İngilizce), Smart App Banner kendiliğinden açıldı. Ana sayfa kartı Türkçe link `https://apps.apple.com/tr/app/id6837284555?l=tr`.
+
+## Orbit Shift Google Play — 2026-12-06
+
+- Oyun Google Play'de yayında (`com.bayramcanerten.orbitshift`, 1.0.1, üretim tüm ülkeler). `COMMON["google_play"]["live"] = True`: `/orbit-shift` sayfasındaki Play rozeti linke döndü (sayfa İngilizce, dil parametresi yok).
+- Ana sayfa kartı Türkçe link `https://play.google.com/store/apps/details?id=com.bayramcanerten.orbitshift&hl=tr` (Tenis Asistanı ile aynı gerekçe).

@@ -61,7 +61,12 @@ SITE = {
                     # The home page is Turkish: open the Turkish store in Turkish.
                     "url": "https://apps.apple.com/tr/app/id6837284555?l=tr",
                 },
-                {"kind": "soon", "icon": "play", "label": "Google Play — Yakında", "url": None},
+                {
+                    "kind": "googleplay",
+                    "icon": "play",
+                    "label": "Google Play",
+                    "url": "https://play.google.com/store/apps/details?id=com.bayramcanerten.orbitshift&hl=tr",
+                },
             ],
             "stack": ["Unity 6", "C#", "Google AdMob"],
             "screenshots": [],

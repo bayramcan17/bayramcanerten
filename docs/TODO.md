@@ -4,7 +4,7 @@ _Eksik bilgi yok. Aşağıdakiler isteğe bağlı, ileride düşünülebilecek i
 
 ## Bekleyen
 
-- [ ] **Orbit Shift Google Play'e çıkınca** rozetini aç: `COMMON["google_play"]["live"] = True` ve ana sayfa kartı (README → "Orbit Shift sayfaları").
+_Şu an bekleyen iş yok._
 
 ## İsteğe bağlı
 
@@ -14,6 +14,8 @@ _Eksik bilgi yok. Aşağıdakiler isteğe bağlı, ileride düşünülebilecek i
 - [ ] Blog/notlar sayfası, ana sayfanın İngilizce sürümü, Tenis Asistanı tanıtım sayfası, /now sayfası.
 
 ## Tamamlananlar
+
+- [x] Orbit Shift Google Play'de yayında (2026-12-06): ürün sayfası ve ana sayfa Play rozetleri linkli (`hl=tr` ana sayfada).
 
 - [x] Orbit Shift App Store'da yayında (2026-12-05): ürün sayfası ve ana sayfa rozetleri linkli, Smart App Banner açık.
 

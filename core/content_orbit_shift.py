@@ -14,7 +14,7 @@ COMMON = {
     # Set "live" and the id/url once the game is in each store; the badges then become links.
     "app_store": {"live": True, "id": "6837284555", "url": "https://apps.apple.com/us/app/id6837284555"},
     "google_play": {
-        "live": False,
+        "live": True,
         "url": "https://play.google.com/store/apps/details?id=com.bayramcanerten.orbitshift",
     },
     # AdMob publisher ID (AdMob > Settings), from OrbitShift/docs/web/app-ads.txt. Served at /app-ads.txt;
