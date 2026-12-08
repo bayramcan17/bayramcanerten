@@ -87,7 +87,7 @@ PRODUCT = {
         {
             "icon": "calendar",
             "title": "A new Daily Challenge",
-            "text": "and three daily missions every day.",
+            "text": "and three daily missions every day, with an optional reminder.",
         },
         {"icon": "bolt", "title": "Collect energy", "text": "to unlock orbs, trails and themes."},
         {
@@ -116,8 +116,8 @@ PRIVACY = {
     "title": "Privacy Policy — Orbit Shift: Neon Rush",
     "heading": "Privacy Policy",
     "description": "How Orbit Shift: Neon Rush handles information: no accounts, no analytics, optional rewarded ads only.",
-    "effective": "Effective date: November 16, 2026",
-    "effective_iso": "2026-11-16",
+    "effective": "Effective date: December 8, 2026",
+    "effective_iso": "2026-12-08",
     "intro": (
         'This policy explains how **Orbit Shift: Neon Rush** (the "Game"), a mobile game developed '
         'by Bayram Can Erten ("we"), handles information.'
@@ -140,12 +140,15 @@ PRIVACY = {
             ],
             "items": [
                 "game progress (energy, best score, unlocked and equipped looks, level stars, daily missions, tutorial completion),",
-                "settings (sound, music, haptics, reduced motion),",
+                "settings (sound, music, haptics, reduced motion, daily reminder),",
                 "random run identifiers used so that an ad reward is not granted twice for the same run,",
-                "a performance log (frame times and run statistics; no personal information).",
+                "a performance log (frame times and run statistics; no personal information),",
+                "whether the daily reminder question and the rating prompt have already been shown.",
             ],
             "after": [
                 "This information never leaves your device and we cannot access it. You can reset your progress in **Settings > Reset progress**, and deleting the Game removes all of it from your device.",
+                "**Daily reminder (optional).** If you turn on **Settings > Daily reminder**, the Game asks for permission to show notifications and schedules local reminders on your device. No push service or server is used, and you can turn it off at any time.",
+                "**Ratings.** The Game may show the standard App Store or Google Play rating dialog. That dialog, and any rating or review you leave, is handled by Apple or Google under their own policies.",
             ],
         },
         {
@@ -210,7 +213,8 @@ SUPPORT = {
     "description": "Help, bug reports and answers to common questions about Orbit Shift: Neon Rush.",
     "intro": (
         "Need help, found a bug or have an idea? Email **{email}**. Please include your device "
-        "model, its iOS or Android version and what happened. I usually reply within a few days."
+        "model, its iOS or Android version and what happened. I usually reply within a few days. "
+        "Quick answers are also in the game: **Settings > Help & FAQ**."
     ),
     "faq": [
         (
@@ -226,9 +230,22 @@ SUPPORT = {
         ),
         (
             "Are there ads? Do I have to watch them?",
-            "Ads are always optional. After a run you can watch one for bonus energy, and after a "
-            "long run (40 seconds or more) one ad lets you continue once. There are no banners and "
-            "no ads that interrupt play.",
+            "Ads are always optional. After a run you can watch one for +100 bonus energy, and in "
+            "Endless, after a run of 20 seconds or more (about 200 points), one ad lets you continue "
+            "once. There are no banners and no ads that interrupt play.",
+        ),
+        (
+            "The game suddenly got faster. Is that normal?",
+            "Yes. After about 100 seconds (1,000 points) in Endless and the Daily Challenge, the "
+            "orbits speed up and new obstacle patterns appear, and later in the run the warnings get "
+            "shorter. Every pattern can still be cleared. Levels are not affected.",
+        ),
+        (
+            "Can I get a daily reminder?",
+            "Yes, it is optional. After your first run the game asks once; you can turn it on or off "
+            "any time in **Settings > Daily reminder**. One notification comes at 7 pm (your local "
+            "time) on days when your daily missions are not finished yet. If no reminder arrives, "
+            "check that notifications are allowed for Orbit Shift in your phone's settings.",
         ),
         ("Are there in-app purchases?", "No."),
         (

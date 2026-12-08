@@ -334,7 +334,8 @@ class OrbitShiftTests(SimpleTestCase):
         for section in content_orbit_shift.PRIVACY["sections"]:
             with self.subTest(section=section["id"]):
                 self.assertIn(f'id="{section["id"]}"', html)
-        self.assertIn("Effective date: November 16, 2026", html)
+        self.assertIn("Effective date: December 8, 2026", html)
+        self.assertIn("<strong>Daily reminder (optional).</strong>", html)
         self.assertIn('<a href="mailto:bayrammcan17@gmail.com">bayrammcan17@gmail.com</a>', html)
         self.assertIn('href="https://policies.google.com/privacy" target="_blank" rel="noopener"', html)
         self.assertIn("<strong>not collect</strong>", html)
