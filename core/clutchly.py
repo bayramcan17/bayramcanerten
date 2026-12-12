@@ -67,6 +67,7 @@ def _context(request, page, lang, explicit):
     return {
         "site": content.SITE,
         "app": content_clutchly.COMMON,
+        "app_socials": content.APP_SOCIALS["clutchly"],
         "t": text,
         "ui": text["ui"],
         "lang": lang,
@@ -183,6 +184,8 @@ def _software_json_ld(lang, url):
     ]
     if installs:
         data["installUrl"] = installs[0] if len(installs) == 1 else installs
+    if content.APP_SOCIALS["clutchly"]:
+        data["sameAs"] = [social["url"] for social in content.APP_SOCIALS["clutchly"]]
     return json_ld(data)
 
 

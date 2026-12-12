@@ -149,3 +149,17 @@ Kullanıcı isteği: site "tek düze", daha canlı ve güncel teknikler. Harici 
 - Ana sayfa kartının teknoloji etiketlerine Jetpack Compose eklendi.
 - Lighthouse (yerel, üretim ayarları): ürün ve silme sayfası masaüstü 100/100/100/100; mobil performans 97–100 (yerel sunucuda sıkıştırma yok), diğerleri 100. CLS 0.
 
+## Uygulamaların sosyal medya hesapları — 2026-12-12
+
+| Konu | Karar | Not |
+|---|---|---|
+| Ana sayfa kartı | **A) Rozetlerden sonra ince ayraç + yuvarlak ikonlar** | Kullanıcı A/B/C örneklerinden seçti. Kart dar olduğunda (kapsayıcı sorgusu, 38rem altı) ikonlar kendi satırına ayraçsız geçer; ayraç satır başında asılı kalmaz |
+| Ürün sayfası | **D) Sayfa sonunda "Bizi takip et / Follow us" bölümü** | Her hesap için yatay kart (ikon, platform, @kullanıcı adı); özellik kartlarının ikon stili, uygulamanın renkleriyle |
+| Ürün sayfası altbilgisi | **E) Uygulamanın hesapları** | Clutchly ve Orbit Shift'in tüm sayfalarında kişisel GitHub/Instagram yerine; kişisel hesaplar ana sayfada kalır |
+| Tek kaynak | `content.APP_SOCIALS` | Kullanıcı adından link kurulur; `None` olan platform gösterilmez. JSON-LD'ye `sameAs` olarak da girer |
+
+- **Hesaplar** (2026-12-12'de profillerin açıklamasındaki site/uygulama linkiyle doğrulandı): Clutchly → Instagram `@clutchly.app`, TikTok `@clutchly.app`, YouTube `@clutchlyapp` · Orbit Shift → Instagram `@orbitshiftneon`, YouTube `@orbitshiftneon` · Tenis Asistanı → Instagram, TikTok, YouTube `@tenisasistani` (tenisasistani.com ile aynı).
+- **Orbit Shift TikTok:** `@orbitshiftneon` ve benzer adlar TikTok'ta yok; hesap adı öğrenilince `APP_SOCIALS["orbit_shift"]`'e `tiktok=` eklenir (bkz. TODO).
+- **Metin:** "Bizi takip et" / "Follow us" başlıkları Clutchly ve Orbit Shift'in kaynak belgelerinde (clutchly-site.md, OrbitShift/docs/web) yok; site tarafında bilerek eklendi, belgelerle eşitlerken silinmemeli.
+- **İkonlar:** TikTok dolu nota biçimi, YouTube sitenin çizgi ikonlarıyla aynı kalınlıkta yuvarlak dikdörtgen + oynat üçgeni.
+- Lighthouse (yerel, üretim ayarları): ana sayfa mobil/masaüstü 100/100/100/100; Clutchly ve Orbit Shift masaüstü 100, mobil performans 97–99 (değişiklikten önce de yerelde 98; canlıda 100), diğerleri 100.

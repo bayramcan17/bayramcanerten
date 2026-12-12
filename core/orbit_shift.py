@@ -56,6 +56,7 @@ def _context(page):
     return {
         "site": content.SITE,
         "app": text.COMMON,
+        "app_socials": content.APP_SOCIALS["orbit_shift"],
         "ui": text.UI,
         "nav": text.NAV,
         "lang": "en",
@@ -128,6 +129,8 @@ def _game_json_ld(url):
     installs = [link for link in _store_urls().values() if link]
     if installs:
         data["installUrl"] = installs[0] if len(installs) == 1 else installs
+    if content.APP_SOCIALS["orbit_shift"]:
+        data["sameAs"] = [social["url"] for social in content.APP_SOCIALS["orbit_shift"]]
     return json_ld(data)
 
 

@@ -5,6 +5,28 @@ Badge kinds: "web", "appstore", "googleplay" (linked), "soon", "live".
 Icons: core/templates/core/partials/icon.html. Images: core/static/core/img/.
 """
 
+def _socials(instagram=None, tiktok=None, youtube=None):
+    """An app's social accounts from bare handles; a platform left as None is not shown."""
+    accounts = [
+        ("Instagram", "instagram", instagram, "https://www.instagram.com/{}/"),
+        ("TikTok", "tiktok", tiktok, "https://www.tiktok.com/@{}"),
+        ("YouTube", "youtube", youtube, "https://www.youtube.com/@{}"),
+    ]
+    return [
+        {"label": label, "icon": icon, "handle": f"@{handle}", "url": url.format(handle)}
+        for label, icon, handle, url in accounts
+        if handle
+    ]
+
+
+# The apps' own accounts (opened December 2026). Shown on the home page cards and, for
+# Clutchly and Orbit Shift, on their product pages ("Follow us" section and footer).
+APP_SOCIALS = {
+    "orbit_shift": _socials(instagram="orbitshiftneon", youtube="orbitshiftneon"),
+    "clutchly": _socials(instagram="clutchly.app", tiktok="clutchly.app", youtube="clutchlyapp"),
+    "tenis_asistani": _socials(instagram="tenisasistani", tiktok="tenisasistani", youtube="tenisasistani"),
+}
+
 SITE = {
     "name": "Bayram Can Erten",
     "title": "Bilgisayar Mühendisi",
@@ -68,6 +90,7 @@ SITE = {
                     "url": "https://play.google.com/store/apps/details?id=com.bayramcanerten.orbitshift&hl=tr",
                 },
             ],
+            "socials": APP_SOCIALS["orbit_shift"],
             "stack": ["Unity 6", "C#", "Google AdMob"],
             "screenshots": [],
         },
@@ -96,6 +119,7 @@ SITE = {
                     "url": "https://play.google.com/store/apps/details?id=com.bayramcanerten.clutchly&hl=tr",
                 },
             ],
+            "socials": APP_SOCIALS["clutchly"],
             "stack": ["SwiftUI", "AlarmKit", "ActivityKit", "WidgetKit", "Jetpack Compose", "Supabase", "RevenueCat"],
             "screenshots": [],
         },
@@ -122,6 +146,7 @@ SITE = {
                     "url": "https://play.google.com/store/apps/details?id=com.tennisassistant.app&hl=tr",
                 },
             ],
+            "socials": APP_SOCIALS["tenis_asistani"],
             "stack": ["SwiftUI", "SwiftData", "watchOS", "Jetpack Compose", "Wear OS", "Django"],
             "screenshots": [],
         },

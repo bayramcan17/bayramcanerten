@@ -77,11 +77,12 @@ Ana sayfanın **tüm** metinleri ve linkleri `core/content.py` dosyasındadır; 
 | `summary` | Kısa açıklama |
 | `logo` | Kare logo; kartta 56 px görünür. `None` ise logo alanı hiç çıkmaz |
 | `badges` | Rozetler. `url` varsa tıklanabilir (mavi dolgulu), `None` ise düz etiket |
+| `socials` | İsteğe bağlı: uygulamanın kendi hesapları; rozetlerden sonra ince bir ayraçla yuvarlak ikonlar olarak çıkar. Bkz. "Uygulamaların sosyal medya hesapları" |
 | `screenshots` | İsteğe bağlı ekran görüntüleri; masaüstünde yan yana 2 sütun |
 
 **Rozet türleri (`kind`)**: `web`, `appstore`, `googleplay` → linkli rozetler (aynı görünüm) · `soon` → kesik çizgili, soluk ("Yakında") · `live` → yeşil noktalı ("Canlıda").
 
-**İkonlar (`icon`)**: `web`, `appstore`, `play`, `live`, `github`, `instagram`, `map`, `store`. Yeni ikon gerekirse `core/templates/core/partials/icon.html` dosyasına eklenir.
+**İkonlar (`icon`)**: `web`, `appstore`, `play`, `live`, `github`, `instagram`, `tiktok`, `youtube`, `map`, `store`. Yeni ikon gerekirse `core/templates/core/partials/icon.html` dosyasına eklenir.
 
 ### Yeni işletme ekleme
 
@@ -101,6 +102,16 @@ Ana sayfanın **tüm** metinleri ve linkleri `core/content.py` dosyasındadır; 
     ],
 },
 ```
+
+### Uygulamaların sosyal medya hesapları
+
+Clutchly, Orbit Shift ve Tenis Asistanı'nın Instagram, TikTok ve YouTube hesapları `core/content.py`'deki `APP_SOCIALS` sözlüğündedir; yalnızca kullanıcı adı yazılır (başında `@` olmadan), linkler otomatik kurulur:
+
+```python
+"orbit_shift": _socials(instagram="orbitshiftneon", tiktok="yeni-hesap", youtube="orbitshiftneon"),
+```
+
+`None` bırakılan platform hiçbir yerde görünmez. Hesaplar şuralarda çıkar: ana sayfa kartı (rozetlerden sonra ikonlar), Clutchly ve Orbit Shift ürün sayfasının sonundaki "Bizi takip et / Follow us" bölümü, bu iki uygulamanın tüm sayfalarının altbilgisi (kişisel GitHub/Instagram yerine) ve ürün sayfalarının JSON-LD `sameAs` alanı.
 
 ### App Store linkleri
 

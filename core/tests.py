@@ -390,3 +390,70 @@ class OrbitShiftTests(SimpleTestCase):
             self.assertEqual(response.content.decode(), f"google.com, {publisher_id}, DIRECT, f08c47fec0942fa0\n")
         else:
             self.assertEqual(response.status_code, 404)
+
+
+class AppSocialsTests(SimpleTestCase):
+    """The apps' Instagram, TikTok and YouTube accounts (content.APP_SOCIALS)."""
+
+    APP_PAGES = {
+        "clutchly": ("/clutchly", "/clutchly/privacy", "/clutchly/support", "/clutchly/delete"),
+        "orbit_shift": ("/orbit-shift", "/orbit-shift/privacy", "/orbit-shift/support"),
+    }
+
+    def get(self, path):
+        return self.client.get(path, secure=True)
+
+    def test_accounts_are_well_formed(self):
+        prefixes = {
+            "instagram": "https://www.instagram.com/",
+            "tiktok": "https://www.tiktok.com/@",
+            "youtube": "https://www.youtube.com/@",
+        }
+        for app, socials in content.APP_SOCIALS.items():
+            with self.subTest(app=app):
+                self.assertTrue(socials)
+                for social in socials:
+                    self.assertTrue(social["url"].startswith(prefixes[social["icon"]]), social["url"])
+                    self.assertTrue(social["handle"].startswith("@"))
+                    self.assertIn(social["handle"][1:], social["url"])
+
+    def test_home_cards_link_every_app_account(self):
+        html = self.get("/").content.decode()
+        for socials in content.APP_SOCIALS.values():
+            for social in socials:
+                self.assertIn(f'<a class="card-socials__link" href="{social["url"]}" target="_blank" rel="noopener"', html)
+
+    def test_icons_exist_for_every_platform(self):
+        html = self.get("/").content.decode()
+        self.assertEqual(html.count('class="card-socials__link"'), sum(map(len, content.APP_SOCIALS.values())))
+        self.assertNotIn('class="card-socials__link" href="" ', html)
+        # Every link draws an icon (an unknown icon name renders nothing).
+        for block in re.findall(r'class="card-socials__link".*?</a>', html, re.S):
+            self.assertIn("<svg", block)
+
+    def test_product_pages_show_follow_section_and_json_ld(self):
+        for app, paths in self.APP_PAGES.items():
+            html = self.get(paths[0]).content.decode()
+            with self.subTest(app=app):
+                self.assertIn('id="follow"', html)
+                data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                self.assertEqual(data["sameAs"], [social["url"] for social in content.APP_SOCIALS[app]])
+                for social in content.APP_SOCIALS[app]:
+                    self.assertIn(social["handle"], html)
+
+    def test_follow_title_follows_language(self):
+        self.assertContains(self.get("/clutchly?lang=tr"), "Bizi takip et")
+        self.assertContains(self.get("/clutchly?lang=en"), "Follow us")
+
+    def test_app_footers_show_app_accounts_not_personal_ones(self):
+        personal = [social["url"] for social in content.SITE["socials"]]
+        for app, paths in self.APP_PAGES.items():
+            for path in paths:
+                html = self.get(path).content.decode()
+                footer = html[html.index('<footer class="footer">'):]
+                with self.subTest(path=path):
+                    for social in content.APP_SOCIALS[app]:
+                        self.assertIn(social["url"], footer)
+                    for url in personal:
+                        self.assertNotIn(url, footer)
+                    self.assertEqual(html.count('target="_blank"'), html.count('rel="noopener"'))

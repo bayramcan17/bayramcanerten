@@ -74,5 +74,7 @@
       <p class="c-cta__links"><a href="{{ urls.support }}">{{ nav.support }}</a> <span aria-hidden="true">·</span> <a href="{{ urls.privacy }}">Privacy Policy</a> <span aria-hidden="true">·</span> Contact: <a href="mailto:{{ app.email }}">{{ app.email }}</a></p>
     </div>
   </section>
+
+  {% if app_socials %}{% include "core/partials/follow.html" with follow_title=page_text.follow_title %}{% endif %}
 </main>
 {% endblock %}

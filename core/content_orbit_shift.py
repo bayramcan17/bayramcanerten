@@ -103,6 +103,7 @@ PRODUCT = {
     ],
     "screens_title": "Screenshots",
     "details_title": "Details",
+    "follow_title": "Follow us",
     "details": [
         ("Platforms", "iPhone, iPad (iOS 15+), Android (7.1+)"),
         ("Price", "Free, with optional rewarded ads"),

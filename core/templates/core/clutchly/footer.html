@@ -10,9 +10,9 @@
     <div class="footer__meta">
       <p>© {% now "Y" %} · <a href="/" lang="tr">{{ site.name }}</a></p>
       <ul class="socials socials--small" role="list">
-        {% for social in site.socials %}
+        {% for social in app_socials %}
           <li>
-            <a class="socials__link" href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.label }}">
+            <a class="socials__link" href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.label }} {{ social.handle }}">
               {% include "core/partials/icon.html" with name=social.icon %}
             </a>
           </li>

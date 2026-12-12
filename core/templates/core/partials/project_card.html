@@ -12,11 +12,24 @@
       <p class="card__text">{{ project.summary }}</p>
     </div>
   </div>
-  <ul class="badges" role="list">
-    {% for badge in project.badges %}
-      <li>{% include "core/partials/badge.html" %}</li>
-    {% endfor %}
-  </ul>
+  <div class="card__links">
+    <ul class="badges" role="list">
+      {% for badge in project.badges %}
+        <li>{% include "core/partials/badge.html" %}</li>
+      {% endfor %}
+    </ul>
+    {% if project.socials %}
+      <ul class="card-socials" role="list">
+        {% for social in project.socials %}
+          <li>
+            <a class="card-socials__link" href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ project.name }}: {{ social.label }} {{ social.handle }}" title="{{ social.label }} {{ social.handle }}">
+              {% include "core/partials/icon.html" with name=social.icon %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
   {% if project.stack %}
     <ul class="tags" role="list">
       {% for tech in project.stack %}<li class="tags__item" style="--i: {{ forloop.counter0 }}">{{ tech }}</li>{% endfor %}

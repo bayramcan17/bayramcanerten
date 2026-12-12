@@ -1,0 +1,17 @@
+{# "Follow us" section of an app page: one card per social account (app_socials). #}
+<section class="c-section container" id="follow" aria-labelledby="follow-title">
+  <h2 class="c-section__title reveal" id="follow-title">{{ follow_title }}</h2>
+  <ul class="follows" role="list">
+    {% for social in app_socials %}
+      <li>
+        <a class="card follow reveal" href="{{ social.url }}" target="_blank" rel="noopener" data-spotlight data-tilt="4">
+          <span class="feature__icon">{% include "core/partials/icon.html" with name=social.icon %}</span>
+          <span class="follow__text">
+            <span class="follow__name">{{ social.label }}</span>
+            <span class="follow__handle">{{ social.handle }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -145,6 +145,7 @@ TEXT = {
             ],
             "screens_title": "Ekranlar",
             "plans_title": "Ücretsiz / Pro",
+            "follow_title": "Bizi takip et",
             "plans": [
                 {
                     "name": "Ücretsiz",
@@ -429,6 +430,7 @@ TEXT = {
             ],
             "screens_title": "Screens",
             "plans_title": "Free / Pro",
+            "follow_title": "Follow us",
             "plans": [
                 {
                     "name": "Free",

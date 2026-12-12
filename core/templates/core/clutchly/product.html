@@ -93,5 +93,7 @@
     </div>
     <div class="c-cta reveal">{% include "core/clutchly/store_badges.html" %}</div>
   </section>
+
+  {% if app_socials %}{% include "core/partials/follow.html" with follow_title=page_text.follow_title %}{% endif %}
 </main>
 {% endblock %}
