@@ -159,7 +159,8 @@ Kullanıcı isteği: site "tek düze", daha canlı ve güncel teknikler. Harici 
 | Tek kaynak | `content.APP_SOCIALS` | Kullanıcı adından link kurulur; `None` olan platform gösterilmez. JSON-LD'ye `sameAs` olarak da girer |
 
 - **Hesaplar** (2026-12-12'de profillerin açıklamasındaki site/uygulama linkiyle doğrulandı): Clutchly → Instagram `@clutchly.app`, TikTok `@clutchly.app`, YouTube `@clutchlyapp` · Orbit Shift → Instagram `@orbitshiftneon`, YouTube `@orbitshiftneon` · Tenis Asistanı → Instagram, TikTok, YouTube `@tenisasistani` (tenisasistani.com ile aynı).
-- **Orbit Shift TikTok:** `@orbitshiftneon` ve benzer adlar TikTok'ta yok; hesap adı öğrenilince `APP_SOCIALS["orbit_shift"]`'e `tiktok=` eklenir (bkz. TODO).
+- **Orbit Shift TikTok:** `@orbitshiftgame` (kullanıcı verdi, 2026-12-12; profil açıklaması Orbit Shift sayfasına bağlı). Diğer hesaplardan farklı ad.
+- **X:** yalnız Clutchly'nin var: `@clutchlyapp` (kullanıcı istedi, 2026-12-12; profil açıklaması Clutchly sayfasına bağlı). Platform sırası Instagram, TikTok, YouTube, X. Clutchly kartı dört ikonla ~37,5rem istediği için ikonların kendi satırına geçtiği eşik 38rem'den 40rem'e çıktı. Takip kartları kendi genişliğine göre düzen seçer (kapsayıcı sorgusu, 16rem): dar kartta ikon üstte, genişte yan yana; dört kart yan yana sığınca hesap adları kelime ortasından bölünüyordu.
 - **Metin:** "Bizi takip et" / "Follow us" başlıkları Clutchly ve Orbit Shift'in kaynak belgelerinde (clutchly-site.md, OrbitShift/docs/web) yok; site tarafında bilerek eklendi, belgelerle eşitlerken silinmemeli.
 - **İkonlar:** TikTok dolu nota biçimi, YouTube sitenin çizgi ikonlarıyla aynı kalınlıkta yuvarlak dikdörtgen + oynat üçgeni.
 - Lighthouse (yerel, üretim ayarları): ana sayfa mobil/masaüstü 100/100/100/100; Clutchly ve Orbit Shift masaüstü 100, mobil performans 97–99 (değişiklikten önce de yerelde 98; canlıda 100), diğerleri 100.

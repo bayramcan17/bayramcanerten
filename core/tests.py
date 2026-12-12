@@ -408,6 +408,7 @@ class AppSocialsTests(SimpleTestCase):
             "instagram": "https://www.instagram.com/",
             "tiktok": "https://www.tiktok.com/@",
             "youtube": "https://www.youtube.com/@",
+            "x": "https://x.com/",
         }
         for app, socials in content.APP_SOCIALS.items():
             with self.subTest(app=app):

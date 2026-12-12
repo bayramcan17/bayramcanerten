@@ -586,12 +586,15 @@ a.store-badge:hover {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
 
+/* Each card picks its layout from its own width: narrow (several per row) stacks the
+ * icon above the text, wide (one per row on phones) puts them side by side. */
+.follows > li {
+  container-type: inline-size;
+}
+
 .follow {
   height: 100%;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-4);
+  gap: var(--space-3);
   color: var(--ink);
   text-decoration: none;
 }
@@ -606,6 +609,15 @@ a.store-badge:hover {
   min-width: 0;
 }
 
+@container (min-width: 16rem) {
+  .follow {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+}
+
 .follow__name {
   font-size: var(--text-lg);
   font-weight: 700;
@@ -615,7 +627,7 @@ a.store-badge:hover {
 .follow__handle {
   color: var(--ink-soft);
   font-size: var(--text-sm);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .follow:hover .follow__name {

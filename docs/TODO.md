@@ -4,7 +4,7 @@ _Eksik bilgi yok. Aşağıdakiler isteğe bağlı, ileride düşünülebilecek i
 
 ## Bekleyen
 
-- [ ] **Orbit Shift TikTok hesabı** — kullanıcı adı bilinmiyor (`@orbitshiftneon` TikTok'ta yok). Öğrenilince `core/content.py` → `APP_SOCIALS["orbit_shift"]`'e `tiktok="..."` eklenir; ana sayfa kartı, ürün sayfası ve altbilgi kendiliğinden güncellenir.
+_Şu an bekleyen iş yok._
 
 ## İsteğe bağlı
 
@@ -15,7 +15,7 @@ _Eksik bilgi yok. Aşağıdakiler isteğe bağlı, ileride düşünülebilecek i
 
 ## Tamamlananlar
 
-- [x] Uygulamaların sosyal medya hesapları (2026-12-12): ana sayfa kartlarında ikonlar; Clutchly ve Orbit Shift'te "Bizi takip et" bölümü, altbilgide uygulama hesapları, JSON-LD `sameAs`.
+- [x] Uygulamaların sosyal medya hesapları (2026-12-12; Orbit Shift TikTok `@orbitshiftgame` ve Clutchly X `@clutchlyapp` aynı gün eklendi): ana sayfa kartlarında ikonlar; Clutchly ve Orbit Shift'te "Bizi takip et" bölümü, altbilgide uygulama hesapları, JSON-LD `sameAs`.
 
 - [x] Clutchly Google Play'de yayında (2026-12-06): ürün sayfası ve ana sayfa Play rozetleri linkli, gizlilik ve destekte Android eklemeleri, Play'in veri silme adresi `/clutchly/delete`, galeride iPhone / Android sekmesi.
 

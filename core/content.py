@@ -5,12 +5,13 @@ Badge kinds: "web", "appstore", "googleplay" (linked), "soon", "live".
 Icons: core/templates/core/partials/icon.html. Images: core/static/core/img/.
 """
 
-def _socials(instagram=None, tiktok=None, youtube=None):
+def _socials(instagram=None, tiktok=None, youtube=None, x=None):
     """An app's social accounts from bare handles; a platform left as None is not shown."""
     accounts = [
         ("Instagram", "instagram", instagram, "https://www.instagram.com/{}/"),
         ("TikTok", "tiktok", tiktok, "https://www.tiktok.com/@{}"),
         ("YouTube", "youtube", youtube, "https://www.youtube.com/@{}"),
+        ("X", "x", x, "https://x.com/{}"),
     ]
     return [
         {"label": label, "icon": icon, "handle": f"@{handle}", "url": url.format(handle)}
@@ -19,11 +20,11 @@ def _socials(instagram=None, tiktok=None, youtube=None):
     ]
 
 
-# The apps' own accounts (opened December 2026). Shown on the home page cards and, for
+# The apps' own accounts (opened December 2026; X only for Clutchly). Shown on the home page cards and, for
 # Clutchly and Orbit Shift, on their product pages ("Follow us" section and footer).
 APP_SOCIALS = {
-    "orbit_shift": _socials(instagram="orbitshiftneon", youtube="orbitshiftneon"),
-    "clutchly": _socials(instagram="clutchly.app", tiktok="clutchly.app", youtube="clutchlyapp"),
+    "orbit_shift": _socials(instagram="orbitshiftneon", tiktok="orbitshiftgame", youtube="orbitshiftneon"),
+    "clutchly": _socials(instagram="clutchly.app", tiktok="clutchly.app", youtube="clutchlyapp", x="clutchlyapp"),
     "tenis_asistani": _socials(instagram="tenisasistani", tiktok="tenisasistani", youtube="tenisasistani"),
 }
 

@@ -754,9 +754,9 @@ ul[role="list"] {
   border-left: 1px solid var(--border);
 }
 
-/* Too narrow for one row (the widest card needs ~35rem): the icons get their own row,
- * so the divider never dangles at the start of a line. */
-@container (max-width: 38rem) {
+/* Too narrow for one row (the widest card, Clutchly with four accounts, needs ~37.5rem):
+ * the icons get their own row, so the divider never dangles at the start of a line. */
+@container (max-width: 40rem) {
   .card-socials {
     flex-basis: 100%;
     padding-left: 0;
