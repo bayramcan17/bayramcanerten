@@ -121,7 +121,7 @@ TEXT = {
                     "title": "Nöbet alarmı",
                     "text": (
                         "Clutch anı gece gelirse sessiz modu ve Odak'ı delen gerçek bir alarm "
-                        "çalar; \"İzle\"ye bas, maç açılsın."
+                        "çalar; \"İzle\"ye bas, maç açılsın. iPhone'da iOS 26 ve sonrası gerekir."
                     ),
                 },
                 {
@@ -162,7 +162,7 @@ TEXT = {
                     "name": "Clutchly Pro",
                     "items": [
                         "her maç için uyarı (takip ettiklerin, izlemeye değer maçlar, tüm maçlar, seçtiklerin)",
-                        "Nöbet alarmı",
+                        "Nöbet alarmı (iPhone'da iOS 26+)",
                         "kendi clutch tanımın",
                         "kilit ekranında canlı maç",
                         "sabah raporu (puan ve gerekçeler)",
@@ -280,6 +280,8 @@ TEXT = {
                 ),
                 (
                     "Nöbet alarmı çalmadı.",
+                    "Nöbet alarmı iPhone'da iOS 26 ve sonrasında çalışır; daha eski sürümlerde clutch anı "
+                    "bildirimle gelir. "
                     "Alarm iznini (iPhone Ayarlar → Clutchly) ve Clutchly'deki alarm saat aralığını kontrol et. "
                     "Alarm her maçta bir kez ve yalnız clutch anı bu aralığa denk gelirse çalar. Uygulamayı "
                     "uygulama değiştiriciden kaydırıp kapatmak bildirimi engellemez.",
@@ -406,7 +408,7 @@ TEXT = {
                     "title": "Night Watch alarm",
                     "text": (
                         "If the clutch moment comes at night, a real alarm breaks through silent mode "
-                        "and Focus. Tap \"Watch\" and the game opens."
+                        "and Focus. Tap \"Watch\" and the game opens. On iPhone, requires iOS 26 or later."
                     ),
                 },
                 {
@@ -447,7 +449,7 @@ TEXT = {
                     "name": "Clutchly Pro",
                     "items": [
                         "alerts for any game (players you follow, games worth watching, every game, or games you pick)",
-                        "Night Watch alarm",
+                        "Night Watch alarm (iOS 26+ on iPhone)",
                         "your own clutch definition",
                         "live games on your Lock Screen",
                         "the morning report (scores and reasons)",
@@ -565,6 +567,8 @@ TEXT = {
                 ),
                 (
                     "The Night Watch alarm didn't ring.",
+                    "On iPhone, the Night Watch alarm needs iOS 26 or later; on earlier versions the clutch "
+                    "moment arrives as a notification. "
                     "Check the alarm permission (iPhone Settings → Clutchly) and the alarm hours in Clutchly. It "
                     "rings once per game, and only if the clutch moment falls within those hours. Swiping the "
                     "app away doesn't block it.",
