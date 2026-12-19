@@ -3,6 +3,7 @@ import re
 
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase
+from django.utils.html import escape
 
 from . import content, content_clutchly, content_orbit_shift
 
@@ -317,6 +318,8 @@ class OrbitShiftTests(SimpleTestCase):
         data = json.loads(match.group(1))
         self.assertEqual(data["name"], "Orbit Shift: Neon Rush")
         self.assertEqual(data["applicationCategory"], "GameApplication")
+        # The game's languages (since 1.0.4); the page itself stays English.
+        self.assertEqual(data["inLanguage"], ["en", "es", "pt-BR", "de", "fr", "it", "tr"])
 
     def test_store_badges_wait_until_live(self):
         html = self.get("/orbit-shift").content.decode()
@@ -348,7 +351,7 @@ class OrbitShiftTests(SimpleTestCase):
         self.assertIn('<a href="/orbit-shift/privacy">Privacy Policy</a>', html)
         for question, _answer in content_orbit_shift.SUPPORT["faq"]:
             with self.subTest(question=question):
-                self.assertIn(f"<summary>{question}", html)
+                self.assertIn(f"<summary>{escape(question)}", html)
         self.assertNotIn("**", html)
 
     def test_no_third_party_requests(self):

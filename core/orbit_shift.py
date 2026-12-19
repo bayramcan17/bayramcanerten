@@ -1,8 +1,8 @@
 """Views for the Orbit Shift: Neon Rush pages.
 
 The three URLs stay fixed: the game (Settings > Privacy policy) and the store listings link
-to them. English only, like the game. /app-ads.txt lives here too because AdMob reads it
-for this game.
+to them. The pages are English only (the game has seven languages). /app-ads.txt lives here
+too because AdMob reads it for this game.
 """
 
 import re
@@ -119,7 +119,8 @@ def _game_json_ld(url):
         "genre": "Arcade",
         "operatingSystem": "iOS 15+, Android 7.1+",
         "gamePlatform": ["iPhone", "iPad", "Android"],
-        "inLanguage": "en",
+        # The game's languages, not the page's.
+        "inLanguage": ["en", "es", "pt-BR", "de", "fr", "it", "tr"],
         "contentRating": "13+",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "url": url,

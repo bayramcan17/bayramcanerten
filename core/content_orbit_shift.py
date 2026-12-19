@@ -1,8 +1,8 @@
 """Orbit Shift: Neon Rush pages (/orbit-shift, /orbit-shift/privacy, /orbit-shift/support).
 
 Text comes from OrbitShift/docs/web/ (game-page.md, privacy.md, support.md) and must stay as
-written there: the privacy policy has to match the one the game links to. The game is English
-only, so these pages are too.
+written there: the privacy policy has to match the one the game links to. The game speaks seven
+languages (since 1.0.4); these pages are English only.
 
 Inline markup in texts: **bold**, [label](url) and {email} (rendered as a mailto link).
 """
@@ -108,7 +108,7 @@ PRODUCT = {
         ("Platforms", "iPhone, iPad (iOS 15+), Android (7.1+)"),
         ("Price", "Free, with optional rewarded ads"),
         ("Age", "13+"),
-        ("Languages", "English"),
+        ("Languages", "English, Spanish, Portuguese (Brazil), German, French, Italian, Turkish"),
         ("Developer", "Bayram Can Erten"),
     ],
 }
@@ -270,6 +270,14 @@ SUPPORT = {
             "Motion or sound is too much.",
             "**Settings** has switches for music, sound effects, haptics and **Reduce motion** (no "
             "pulsing, zooming or fading effects).",
+        ),
+        (
+            "How do I change the game's language?",
+            "The game follows your device's language: English, Spanish, Portuguese (Brazil), German, "
+            "French, Italian or Turkish. Any other language shows English. There is no language menu "
+            "in the game. On iPhone and iPad you can also choose a language just for Orbit Shift on "
+            "its page in the iOS **Settings** app, under **Language**. If you don't see that option, "
+            "first add the language in **Settings > General > Language & Region**.",
         ),
         (
             "Which devices are supported?",

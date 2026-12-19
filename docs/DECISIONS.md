@@ -114,7 +114,7 @@ Kullanıcı isteği: site "tek düze", daha canlı ve güncel teknikler. Harici 
 ## Orbit Shift sayfaları — 2026-11-14
 
 - `/orbit-shift`, `/orbit-shift/privacy`, `/orbit-shift/support` eklendi; ana sayfada ilk proje kartı. Metinler oyunun web kitinden (`OrbitShift/docs/web/`) birebir; bir betikle tüm cümlelerin sayfalarda geçtiği doğrulandı. Tek fark altbilgi: "© 2026 · Bayram Can Erten" (sitenin ortak biçimi).
-- **Dil:** yalnızca İngilizce. Oyun ve mağaza kayıtları İngilizce, kit metni "final English copy"; gizlilik politikasının kaynağı yalnızca İngilizce. Ana sayfa kartı Türkçe.
+- **Dil:** yalnızca İngilizce. Oyun ve mağaza kayıtları İngilizce, kit metni "final English copy"; gizlilik politikasının kaynağı yalnızca İngilizce. Ana sayfa kartı Türkçe. (2026-12: oyun 1.0.4 ile 7 dilde; sayfalar yine İngilizce. Ayrıntılar tablosu, destek sorusu ve JSON-LD `inLanguage` oyunun dillerini gösterir.)
 - **Görünüm:** Clutchly'nin bileşenleri ortak dosyaya alındı (`clutchly.css` → `app-page.css`, body sınıfı `app-page`); Clutchly'nin görünümü değişmedi. Oyunun paleti ve fontu `orbit-shift.css`'te. Hero'da oyundaki gibi iki yörünge, uyarılı (altın) ve yanan (kırmızı) yaylar, enerji noktaları ve dönen top (satır içi SVG, yalnızca hareket izni varsa döner).
 - **Font:** Space Grotesk 500/700, oyundaki TTF'lerden Latin alt kümesi WOFF2 (~16 KB her biri), siteden sunuluyor (Google Fonts yok; üçüncü taraf istek yok, testle korunuyor). OFL lisans metni yanında.
 - **Ekran görüntüleri:** kitteki görüntüler 660 px genişlikte; 400 px ve tam boy WebP. Oyun görüntülerinde durum çubuğu olmadığı için telefon çerçevesinde Dynamic Island çizilmiyor.
