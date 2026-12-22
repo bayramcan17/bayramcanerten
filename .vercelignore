@@ -9,4 +9,5 @@ __pycache__
 .env*
 docs/
 README.md
+CLAUDE.md
 core/tests.py
